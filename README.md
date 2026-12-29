@@ -240,6 +240,20 @@ Make sure the Ollama service is running before using the AI agent.
 
 The agent communicates with Ollama's local API and uses predefined tools for infrastructure investigation. It runs separately from the FastAPI application.
 
+Because the agent runs directly on the host machine, configure its Prometheus endpoint to use the host-published port:
+
+```bash
+export PROMETHEUS_URL="http://localhost:9090"
+```
+
+Keep this environment variable set in the same terminal session from which you launch the agent. It overrides the code's default `http://prometheus:9090`, which is the Docker Compose service address and is intended for processes running inside the Compose network. Make sure the Prometheus container is running before starting the host-side agent.
+
+Check the configured value with:
+
+```bash
+echo "$PROMETHEUS_URL"
+```
+
 ### 5. Stop the services
 
 ```bash
