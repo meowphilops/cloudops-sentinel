@@ -53,9 +53,8 @@ def test_fetch_active_alerts_connection_error():
     with patch(
         "app.prometheus_client.urlopen",
         side_effect=URLError("Connection refused"),
-    ):
-        with pytest.raises(PrometheusClientError):
-            fetch_active_alerts()
+    ), pytest.raises(PrometheusClientError):
+        fetch_active_alerts()
 
 
 def test_fetch_active_alerts_unsuccessful_response():
