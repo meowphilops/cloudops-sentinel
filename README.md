@@ -302,13 +302,19 @@ pip install -r requirements.txt
 pip install -r requirements-dev.txt
 ```
 
+Run Ruff locally:
+
+```bash
+ruff check .
+```
+
 Run the test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-The current test suite contains **69 passing tests**.
+The test suite includes the system-agent CLI tests in addition to the existing API, monitoring, agent, and remediation tests.
 
 ## Continuous Integration
 
@@ -317,8 +323,9 @@ GitHub Actions automates the project's quality checks whenever code is pushed to
 The CI workflow:
 
 - Sets up the Python environment.
-- Installs project dependencies.
-- Runs automated tests.
+- Installs project and development dependencies, including Ruff.
+- Runs `ruff check .`.
+- Runs automated tests with pytest.
 - Builds the Docker image.
 
 This helps detect application and container build issues before changes are merged.
