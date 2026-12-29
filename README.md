@@ -91,7 +91,7 @@ flowchart TD
 ![Grafana dashboard showing live CPU and memory metrics](docs/screenshots/grafana-dashboard.webp)
 
 ### Prometheus Metrics
-![Prometheus query results for CloudOps Sentinel CPU and memory metrics](docs/screenshots/prometheus-metrics.webp)
+![Prometheus query results for CloudOps Sentinel CPU and memory metrics](docs/screenshots/prometheus-metrics.png)
 
 ## API Endpoints
 
