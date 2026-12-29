@@ -2,10 +2,10 @@
 import pytest
 
 from app.remediation import (
+    RemediationExecutionError,
     RemediationManager,
     RemediationNotFoundError,
     RemediationStateError,
-    RemediationExecutionError,
 )
 
 
@@ -51,7 +51,7 @@ def test_get_pending_proposals():
 
 
 def test_approve_executes_remediation(monkeypatch):
-    import app.remediation as remediation
+    from app import remediation
 
     manager = RemediationManager()
 
@@ -126,7 +126,7 @@ def test_unknown_proposal():
 
 
 def test_execution_failure(monkeypatch):
-    import app.remediation as remediation
+    from app import remediation
 
     manager = RemediationManager()
 
@@ -152,7 +152,8 @@ def test_execution_failure(monkeypatch):
 
 def test_concurrent_approval_executes_action_only_once(monkeypatch):
     import threading
-    import app.remediation as remediation
+
+    from app import remediation
 
     manager = RemediationManager()
 
