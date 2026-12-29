@@ -1,4 +1,3 @@
-from app.main import remediation_manager
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
