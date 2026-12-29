@@ -1,11 +1,9 @@
-from app.main import remediation_manager
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from app.main import app, cpu_alert_tracker
 from app.prometheus_client import PrometheusClientError
-
 
 client = TestClient(app)
 
