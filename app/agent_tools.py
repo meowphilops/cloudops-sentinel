@@ -3,8 +3,8 @@ import os
 import psutil
 
 from app.prometheus_client import (
-    fetch_active_alerts,
     PrometheusClientError,
+    fetch_active_alerts,
 )
 
 
