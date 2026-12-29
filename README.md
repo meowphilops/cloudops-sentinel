@@ -47,7 +47,7 @@ CloudOps Sentinel consists of the following components:
 5. The Incident Analyzer combines system metrics and Prometheus alerts to generate diagnostic findings.
 6. The AI agent uses a locally running LLM through Ollama to investigate infrastructure information and invoke predefined monitoring tools.
 7. The Remediation Manager accepts remediation proposals and waits for human approval before executing an allowlisted action.
-8. Grafana is configured with a Prometheus data source and a working monitoring dashboard displaying CPU and memory metrics.
+8. Grafana loads its Prometheus data source and the version-controlled CPU and memory dashboard automatically through provisioning files included in the repository.
 
 Monitoring services run locally using Docker Compose. Ollama and the AI agent run separately on the local development machine.
 
@@ -224,7 +224,7 @@ docker compose ps
 | Grafana | http://localhost:3000 |
 | Ollama API | http://localhost:11434 |
 
-Grafana is available at http://localhost:3000 with a configured Prometheus data source and a working CPU and memory monitoring dashboard.
+Grafana is available at http://localhost:3000. On startup, Grafana provisioning automatically configures the Prometheus data source (`http://prometheus:9090`) and loads the **CloudOps Sentinel - System Metrics** dashboard from `grafana/dashboards/cloudops-dashboard.json`. The dashboard displays CPU usage, memory usage, memory used, and memory available. These settings are version-controlled under `grafana/provisioning/` and `grafana/dashboards/`, so a fresh clone receives the same setup without manual dashboard import.
 
 ### 4. Local AI Agent Setup
 
