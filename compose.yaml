@@ -6,7 +6,7 @@ services:
     image: cloudops-sentinel:1.0
     container_name: cloudops-sentinel-api
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     restart: unless-stopped
     healthcheck:
       test:
@@ -23,7 +23,7 @@ services:
     image: prom/prometheus:v3.5.0
     container_name: cloudops-prometheus
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
