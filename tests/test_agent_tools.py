@@ -1,6 +1,4 @@
 
-import pytest
-
 from app import agent_tools
 from app.prometheus_client import PrometheusClientError
 
