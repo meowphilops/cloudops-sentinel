@@ -4,7 +4,6 @@ import pytest
 from app.agent import (
     AgentToolError,
     execute_agent_tool,
-    run_system_agent,
     validate_tool_call,
 )
 
@@ -104,7 +103,7 @@ def test_reject_duplicate_tool_calls():
 
 
 def test_system_agent_executes_all_three_tools(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     responses = [
         {
@@ -181,7 +180,7 @@ def test_system_agent_executes_all_three_tools(monkeypatch):
 
 
 def test_system_agent_rejects_missing_required_tool(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     response = {
         "role": "assistant",
@@ -214,7 +213,7 @@ def test_system_agent_rejects_missing_required_tool(monkeypatch):
 
 
 def test_system_agent_handles_ollama_failure(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     def fail_ollama(messages, tools):
         raise agent.OllamaError("Connection refused")
@@ -228,7 +227,7 @@ def test_system_agent_handles_ollama_failure(monkeypatch):
 
 
 def test_invalid_batch_executes_no_tools(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     executed_tools = []
 
@@ -262,7 +261,7 @@ def test_invalid_batch_executes_no_tools(monkeypatch):
 
 
 def test_prometheus_agent_executes_alert_tool(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     responses = [
         {
@@ -307,7 +306,7 @@ def test_prometheus_agent_executes_alert_tool(monkeypatch):
 
 
 def test_reject_non_dictionary_tool_result(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     monkeypatch.setattr(
         agent,
@@ -331,7 +330,7 @@ def test_reject_non_dictionary_tool_result(monkeypatch):
 
 
 def test_reject_invalid_tool_status(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     monkeypatch.setattr(
         agent,
@@ -355,7 +354,7 @@ def test_reject_invalid_tool_status(monkeypatch):
 
 
 def test_handle_tool_execution_exception(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     def fail_tool(tool_name):
         raise RuntimeError("Unexpected tool failure")
@@ -378,7 +377,7 @@ def test_handle_tool_execution_exception(monkeypatch):
 
 
 def test_reject_non_json_serializable_tool_result(monkeypatch):
-    import app.agent as agent
+    from app import agent
 
     monkeypatch.setattr(
         agent,
