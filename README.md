@@ -254,6 +254,16 @@ Check the configured value with:
 echo "$PROMETHEUS_URL"
 ```
 
+### Run the system agent from the host
+
+With the virtual environment activated, Prometheus running through Docker Compose, `PROMETHEUS_URL` set as shown above, and Ollama running with the `qwen2.5:3b` model available, start the complete infrastructure investigation with:
+
+```bash
+python -m app.agent_cli
+```
+
+This command calls `run_system_agent()` and prints the agent's final diagnostic response in the terminal. It does not start the FastAPI server or perform real remediation actions.
+
 ### 5. Stop the services
 
 ```bash
