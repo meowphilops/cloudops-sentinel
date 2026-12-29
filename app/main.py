@@ -3,20 +3,20 @@ import psutil
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
+from prometheus_client import CONTENT_TYPE_LATEST, Gauge, generate_latest
 from pydantic import BaseModel
 
-from app.incident_analyzer import analyze_incident
-from prometheus_client import Gauge, generate_latest, CONTENT_TYPE_LATEST
-from app.prometheus_client import (
-    fetch_active_alerts,
-    PrometheusClientError,
-)
 from app.alerts import CPUAlertTracker
+from app.incident_analyzer import analyze_incident
+from app.prometheus_client import (
+    PrometheusClientError,
+    fetch_active_alerts,
+)
 from app.remediation import (
+    RemediationExecutionError,
     RemediationManager,
     RemediationNotFoundError,
     RemediationStateError,
-    RemediationExecutionError,
 )
 
 
