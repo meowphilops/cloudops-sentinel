@@ -21,7 +21,7 @@ The project demonstrates infrastructure monitoring, observability, AI-assisted o
 - **Safe Execution:** Uses an allowlist of remediation actions and prevents duplicate execution of processed proposals.
 - **Containerization:** Runs the API, Prometheus, and Grafana using Docker Compose.
 - **Automated Testing:** Includes unit and integration-oriented tests using pytest.
-- **CI Pipeline:** Uses GitHub Actions to run tests and build the Docker image.
+- **CI Pipeline:** Uses GitHub Actions and Ruff for linting, runs tests with pytest, and builds the Docker image.
 
 ## Architecture
 
@@ -228,6 +228,14 @@ Grafana is available at http://localhost:3000. On startup, Grafana provisioning 
 
 ### 4. Local AI Agent Setup
 
+Create and activate a Python virtual environment, then install the application dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
 Install Ollama and pull a supported local model.
 
 For example:
@@ -351,4 +359,5 @@ These limitations are documented intentionally to distinguish the current implem
 - **AI Integration:** Ollama, Qwen 2.5
 - **Containerization:** Docker, Docker Compose
 - **Testing:** pytest
-- **CI/CD:** GitHub Actions
+- **CI:** GitHub Actions
+- **Linting:** Ruff
