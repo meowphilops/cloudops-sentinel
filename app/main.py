@@ -1,6 +1,5 @@
 
 import psutil
-
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from prometheus_client import CONTENT_TYPE_LATEST, Gauge, generate_latest
@@ -18,7 +17,6 @@ from app.remediation import (
     RemediationNotFoundError,
     RemediationStateError,
 )
-
 
 app = FastAPI(
     title="CloudOps Sentinel",
