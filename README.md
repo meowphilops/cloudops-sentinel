@@ -87,17 +87,11 @@ flowchart TD
 ```
 ## Screenshots
 
-### Grafana Dashboard — Overview
-![Grafana dashboard overview](docs/screenshots/grafana-dashboard-overview.jpeg)
+### Grafana Dashboard
+![Grafana dashboard showing live CPU and memory metrics](docs/screenshots/grafana-dashboard.webp)
 
-### Grafana Dashboard — Details
-![Grafana dashboard details](docs/screenshots/grafana-dashboard-details.jpeg)
-
-### API Diagnostics
-![API diagnostics response](docs/screenshots/api-diagnostics.jpeg)
-
-### Human-Approved Remediation
-![Human-approved simulated remediation](docs/screenshots/remediation-approved.jpeg)
+### Prometheus Metrics
+![Prometheus query results for CloudOps Sentinel CPU and memory metrics](docs/screenshots/prometheus-metrics.webp)
 
 ## API Endpoints
 
